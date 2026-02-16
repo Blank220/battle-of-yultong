@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://uuigg0v226i3"]
+
+[ext_resource type="Texture2D" uid="uid://bml1rlxhelnum" path="res://Assets/PNG/Hulls_Color_C/Hull_02.png" id="1_rnb6y"]
+[ext_resource type="PackedScene" uid="uid://c7sni05ehf1rw" path="res://components/hitbox_component.tscn" id="2_idbpc"]
+[ext_resource type="PackedScene" uid="uid://bvkaxqa5dfaqd" path="res://components/health_component.tscn" id="3_bvvmh"]
+[ext_resource type="PackedScene" uid="uid://v1xudgw181id" path="res://scenes/weapon_enemy.tscn" id="3_rnb6y"]
+[ext_resource type="PackedScene" uid="uid://cckn6amingh4m" path="res://components/falling_component.tscn" id="4_omd7y"]
+[ext_resource type="AudioStream" uid="uid://bo8qxgoxg6ixy" path="res://Assets/music_sounds/TankDestroy.mp3" id="6_idbpc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qfth"]
+
+[node name="soldier2" type="Node2D" unique_id=1656594478]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=743705647]
+scale = Vector2(0.47260943, 0.47260943)
+texture = ExtResource("1_rnb6y")
+
+[node name="HitboxComponent" parent="." unique_id=217879548 node_paths=PackedStringArray("healthcomponent") instance=ExtResource("2_idbpc")]
+collision_layer = 2
+collision_mask = 13
+healthcomponent = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1666141597]
+scale = Vector2(3.1778436, 3.1778436)
+shape = SubResource("RectangleShape2D_8qfth")
+
+[node name="WeaponEnemy" parent="HitboxComponent" unique_id=1608103041 instance=ExtResource("3_rnb6y")]
+position = Vector2(0, 43)
+rotation = 3.1415927
+scale = Vector2(0.06705939, 0.06705939)
+
+[node name="HealthComponent" parent="." unique_id=1793918519 node_paths=PackedStringArray("sound") instance=ExtResource("3_bvvmh")]
+points = 15
+sound = NodePath("../AudioStreamPlayer2D")
+
+[node name="FallingComponent" parent="." unique_id=2028104641 instance=ExtResource("4_omd7y")]
+speed = 150
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=683751008]
+stream = ExtResource("6_idbpc")
+volume_db = -8.0
+pitch_scale = 3.62

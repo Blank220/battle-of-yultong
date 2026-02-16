@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cikooia5410nw"]
+
+[ext_resource type="Script" uid="uid://c2widngb341h1" path="res://script/knife.gd" id="1_ufhdc"]
+[ext_resource type="Texture2D" uid="uid://brx3jw7exettg" path="res://Assets/PNG/Weapon_Color_A/Gun_02_A.png" id="2_syuqf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5glv"]
+size = Vector2(8.79591, 43.707275)
+
+[node name="knife" type="Area2D" unique_id=2078862184]
+scale = Vector2(1.2786548, 1.2786548)
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_ufhdc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1498636547]
+position = Vector2(0.8201454, 10.271156)
+rotation = 3.1415927
+scale = Vector2(0.47476715, 0.5222385)
+texture = ExtResource("2_syuqf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2081267738]
+position = Vector2(1, 13.476305)
+scale = Vector2(1.136892, 1.136892)
+shape = SubResource("RectangleShape2D_l5glv")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

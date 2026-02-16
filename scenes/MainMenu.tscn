@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://cdjj81tu0iia2"]
+
+[ext_resource type="Script" uid="uid://b4pbmgthkujio" path="res://script/main_menu.gd" id="1_2wh52"]
+[ext_resource type="Texture2D" uid="uid://dc2f1b868hqto" path="res://Assets/Game/MainMenu.png" id="1_yqorp"]
+[ext_resource type="FontFile" uid="uid://da2vse06heyc2" path="res://Assets/Fonts/BlackOpsOne-Regular.ttf" id="2_ow34m"]
+[ext_resource type="AudioStream" uid="uid://b07vv8v6l1rjs" path="res://Assets/music_sounds/march2.ogg" id="3_2wh52"]
+
+[node name="Control" type="Control" unique_id=1579326502]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2wh52")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=658783023]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1033878123]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -266.0
+offset_right = 245.0
+offset_bottom = -135.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=647281526]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ow34m")
+theme_override_font_sizes/font_size = 80
+text = "Battle of Yultong"
+
+[node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=394088138]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ow34m")
+theme_override_font_sizes/font_size = 32
+text = "Tank Battles"
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer" unique_id=1546610820]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -236.0
+offset_top = -35.0
+offset_right = 249.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Start" type="Button" parent="CanvasLayer/VBoxContainer2" unique_id=1342669646]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ow34m")
+theme_override_font_sizes/font_size = 60
+text = "Start Game"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer2" unique_id=1137660717]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="About Dev" type="Button" parent="CanvasLayer/VBoxContainer2" unique_id=1669279283]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ow34m")
+theme_override_font_sizes/font_size = 32
+text = "About Developer"
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/VBoxContainer2" unique_id=940537054]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Exit" type="Button" parent="CanvasLayer/VBoxContainer2" unique_id=141387991]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ow34m")
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=64399808]
+anchors_preset = -1
+anchor_left = 0.49882644
+anchor_top = 0.55440736
+anchor_right = 0.53400105
+anchor_bottom = 0.9214856
+offset_left = -495.64807
+offset_top = 103.74402
+offset_right = 294.8308
+offset_bottom = 302.74402
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2283739, 0.68441933)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=277279919]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ow34m")
+theme_override_font_sizes/font_size = 28
+text = "Tank Shooter Kasi Maangas, Omcm Barabida Omcm Barabida"
+
+[node name="MainMenu" type="Sprite2D" parent="." unique_id=265536493]
+position = Vector2(576, 324)
+scale = Vector2(1.125, 0.63281244)
+texture = ExtResource("1_yqorp")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=425490136]
+stream = ExtResource("3_2wh52")
+volume_db = 2.0
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer2/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer2/Exit" to="." method="_on_exit_pressed"]

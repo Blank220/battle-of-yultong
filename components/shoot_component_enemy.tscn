@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://chmvm42xgx47n"]
+
+[ext_resource type="Script" uid="uid://drdo4ae34dne8" path="res://script/shoot_component_enemy.gd" id="1_xtiv0"]
+[ext_resource type="PackedScene" uid="uid://cqlyab7kowl6c" path="res://scenes/bullet.tscn" id="2_ubqsn"]
+
+[node name="ShootComponentEnemy" type="Node" unique_id=698935612]
+script = ExtResource("1_xtiv0")
+bullet_scene = ExtResource("2_ubqsn")
+
+[node name="Timer" type="Timer" parent="." unique_id=746019115]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

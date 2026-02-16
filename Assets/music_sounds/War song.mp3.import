@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://chgddep5v5kjg"
+path="res://.godot/imported/War song.mp3-bd887e0637c735fd9c741bc3b95dc891.mp3str"
+
+[deps]
+
+source_file="res://Assets/music_sounds/War song.mp3"
+dest_files=["res://.godot/imported/War song.mp3-bd887e0637c735fd9c741bc3b95dc891.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://v1xudgw181id"]
+
+[ext_resource type="Texture2D" uid="uid://bxotis42gkn10" path="res://Assets/PNG/Effects/Flash_B_01.png" id="2_04kci"]
+[ext_resource type="Texture2D" uid="uid://crc1daw71fmts" path="res://Assets/PNG/Weapon_Color_C/Gun_07.png" id="3_04kci"]
+[ext_resource type="Texture2D" uid="uid://dxrgws0dk3a3u" path="res://Assets/PNG/Effects/Flash_B_02.png" id="3_64rj6"]
+[ext_resource type="Texture2D" uid="uid://cbmxuhuihwt48" path="res://Assets/PNG/Effects/Flash_B_05.png" id="4_6q86o"]
+[ext_resource type="Texture2D" uid="uid://dx61ef502612r" path="res://Assets/PNG/Effects/Flash_B_03.png" id="5_2v6sh"]
+[ext_resource type="PackedScene" uid="uid://chmvm42xgx47n" path="res://components/shoot_component_enemy.tscn" id="5_vxlx5"]
+[ext_resource type="PackedScene" uid="uid://df3l1efgw57wm" path="res://scenes/bullet_enemy.tscn" id="6_kl8mq"]
+[ext_resource type="AudioStream" uid="uid://dllgy0iujmi8b" path="res://Assets/music_sounds/TankLaserShot.mp3" id="8_64rj6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q86o"]
+atlas = ExtResource("3_04kci")
+region = Rect2(0, 0, 86, 218)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8aap5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q86o")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 15.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0w2hi"]
+atlas = ExtResource("2_04kci")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfx1v"]
+atlas = ExtResource("3_64rj6")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yts0f"]
+atlas = ExtResource("4_6q86o")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6q0d"]
+atlas = ExtResource("5_2v6sh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b2wdv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0w2hi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfx1v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yts0f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6q0d")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 15.0
+}]
+
+[node name="WeaponEnemy" type="Node2D" unique_id=1608103041]
+
+[node name="Bullets" type="Node" parent="." unique_id=391769184]
+
+[node name="body" type="AnimatedSprite2D" parent="." unique_id=1623525748]
+position = Vector2(-4.9999695, -4.999999)
+scale = Vector2(7.007359, 7.007359)
+sprite_frames = SubResource("SpriteFrames_8aap5")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Marker2D" type="Marker2D" parent="body" unique_id=302454285]
+position = Vector2(-0.42812568, -111.31154)
+scale = Vector2(0.14270711, 0.14270711)
+
+[node name="muzzle" type="AnimatedSprite2D" parent="body" unique_id=1304362593]
+visible = false
+position = Vector2(-0.42812568, -139.13943)
+sprite_frames = SubResource("SpriteFrames_b2wdv")
+animation = &"shoot"
+frame = 3
+frame_progress = 1.0
+
+[node name="ShootComponentEnemy" parent="." unique_id=698935612 node_paths=PackedStringArray("muzzle", "sound") instance=ExtResource("5_vxlx5")]
+bullet_scene = ExtResource("6_kl8mq")
+muzzle = NodePath("../body/Marker2D")
+sound = NodePath("../AudioStreamPlayer2D")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1936823889]
+stream = ExtResource("8_64rj6")
+volume_db = -2.0
+pitch_scale = 1.41

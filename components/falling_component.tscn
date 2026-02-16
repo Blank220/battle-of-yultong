@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cckn6amingh4m"]
+
+[ext_resource type="Script" uid="uid://cyhfgyr3ktpaq" path="res://script/falling_component.gd" id="1_ny21r"]
+
+[node name="FallingComponent" type="Node" unique_id=2028104641]
+script = ExtResource("1_ny21r")

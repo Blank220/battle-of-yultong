@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b16cunj4j8uf8"]
+
+[ext_resource type="PackedScene" uid="uid://bvkaxqa5dfaqd" path="res://components/health_component.tscn" id="1_g2els"]
+[ext_resource type="Script" uid="uid://dpy8yj18dum77" path="res://script/player.gd" id="1_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://c7sni05ehf1rw" path="res://components/hitbox_component.tscn" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://b1o86uvjuot1c" path="res://Assets/PNG/Hulls_Color_D/Hull_04.png" id="2_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://bds02k6lssosy" path="res://scenes/weapon.tscn" id="4_dqkch"]
+[ext_resource type="AudioStream" uid="uid://caeqinyx45yx6" path="res://Assets/music_sounds/TankMove.mp3" id="6_tuyoq"]
+[ext_resource type="AudioStream" uid="uid://bo8qxgoxg6ixy" path="res://Assets/music_sounds/TankDestroy.mp3" id="7_fjrip"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
+size = Vector2(20.54914, 34.46537)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qlg0r"]
+size = Vector2(29.531921, 52.95377)
+
+[node name="Player" type="CharacterBody2D" unique_id=705623343 groups=["Player"]]
+scale = Vector2(2.435827, 2.435827)
+collision_mask = 8
+script = ExtResource("1_tuyoq")
+
+[node name="AnimatedSprite2D" type="Sprite2D" parent="." unique_id=1053960653]
+position = Vector2(-3.8146973e-06, 0)
+scale = Vector2(0.27634245, 0.27634245)
+texture = ExtResource("2_qlg0r")
+
+[node name="Weapon" parent="." unique_id=1608103041 instance=ExtResource("4_dqkch")]
+position = Vector2(-3.8146973e-06, -13)
+scale = Vector2(0.050235543, 0.050235543)
+
+[node name="HealthComponent" parent="." unique_id=1793918519 node_paths=PackedStringArray("sound") instance=ExtResource("1_g2els")]
+max_health = null
+points = null
+sound = NodePath("../DeathSound")
+
+[node name="HitboxComponent" parent="." unique_id=217879548 node_paths=PackedStringArray("healthcomponent") instance=ExtResource("2_qhqgy")]
+collision_mask = 10
+healthcomponent = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=11553780]
+position = Vector2(0.5835559, 3.8187838)
+scale = Vector2(1.1380271, 1.1380271)
+shape = SubResource("RectangleShape2D_dqkch")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1301509472]
+position = Vector2(0.5091696, 4.0733595)
+scale = Vector2(0.9999995, 0.9999995)
+shape = SubResource("RectangleShape2D_qlg0r")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=793806004]
+stream = ExtResource("6_tuyoq")
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=2089772517]
+stream = ExtResource("7_fjrip")

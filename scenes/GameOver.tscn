@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://ct0wq7fxs2hu4"]
+
+[ext_resource type="Script" uid="uid://cb6gbbvdf464p" path="res://script/game_over.gd" id="1_6bcno"]
+[ext_resource type="FontFile" uid="uid://da2vse06heyc2" path="res://Assets/Fonts/BlackOpsOne-Regular.ttf" id="2_qae0b"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=929703999]
+process_mode = 3
+script = ExtResource("1_6bcno")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1213607649]
+modulate = Color(1, 1, 1, 0.77254903)
+self_modulate = Color(1, 1, 1, 0.6117647)
+offset_right = 1139.7358
+offset_bottom = 640.0
+scale = Vector2(1.0098832, 1.0098832)
+color = Color(0.20990813, 0.20990813, 0.20990804, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=710622501]
+offset_left = 259.0
+offset_top = 172.0
+offset_right = 453.0
+offset_bottom = 212.0
+scale = Vector2(3.4038248, 3.4038248)
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=2079441861]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qae0b")
+theme_override_font_sizes/font_size = 30
+text = "GAME OVER!"
+
+[node name="Restart" type="HBoxContainer" parent="." unique_id=458502730]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = 30.0
+offset_right = 192.0
+offset_bottom = 111.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="restart" type="Button" parent="Restart" unique_id=192846454]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qae0b")
+text = "         Restart        "
+
+[node name="MarginContainer" type="MarginContainer" parent="Restart" unique_id=1598783867]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="exit" type="Button" parent="Restart" unique_id=732459907]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qae0b")
+text = "            Exit            "
+
+[node name="Stats" type="HBoxContainer" parent="." unique_id=1285025892]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -155.0
+offset_top = -91.0
+offset_right = -76.43213
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(3.4038248, 3.4038248)
+
+[node name="Score" type="Label" parent="Stats" unique_id=605122532]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qae0b")
+theme_override_font_sizes/font_size = 20
+text = "Score:"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Restart/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Restart/exit" to="." method="_on_exit_pressed"]

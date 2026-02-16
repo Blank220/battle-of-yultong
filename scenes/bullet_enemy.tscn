@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://df3l1efgw57wm"]
+
+[ext_resource type="Script" uid="uid://bcdl17uif5j7b" path="res://script/bullet_enemy.gd" id="1_resul"]
+[ext_resource type="Texture2D" uid="uid://cltiv2flqaq5w" path="res://Assets/PNG/Effects/Plasma.png" id="2_hmyi3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0ysx"]
+atlas = ExtResource("2_hmyi3")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_spdxa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0ysx")
+}],
+"loop": true,
+"name": &"travel",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7y3u0"]
+radius = 4.346034
+
+[node name="bullet" type="Area2D" unique_id=2078862184]
+scale = Vector2(2.4951463, 2.4951463)
+collision_layer = 16
+collision_mask = 13
+script = ExtResource("1_resul")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2082117184]
+rotation = 3.1415927
+scale = Vector2(0.3597666, 0.3597666)
+sprite_frames = SubResource("SpriteFrames_spdxa")
+animation = &"travel"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2081267738]
+position = Vector2(5.9604645e-08, 0)
+scale = Vector2(0.92037934, 0.92037934)
+shape = SubResource("CapsuleShape2D_7y3u0")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

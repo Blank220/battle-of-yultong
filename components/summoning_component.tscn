@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://btb3yrd1172jb"]
+
+[ext_resource type="Script" uid="uid://cia7hd1ojo7oh" path="res://script/summoning_component.gd" id="1_f32lt"]
+
+[node name="SummoningComponent" type="Node2D" unique_id=886297742]
+script = ExtResource("1_f32lt")
+
+[node name="Timer" type="Timer" parent="." unique_id=1125599472]
+wait_time = 0.235
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

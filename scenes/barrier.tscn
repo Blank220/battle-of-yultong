@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://qffi1d3u4g8g"]
+
+[ext_resource type="Script" uid="uid://dq6ajthkxk8j6" path="res://scenes/contact_damage_component.gd" id="1_qfl2k"]
+
+[sub_resource type="Gradient" id="Gradient_exqad"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qfl2k"]
+gradient = SubResource("Gradient_exqad")
+fill_from = Vector2(1, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ilpk"]
+size = Vector2(1188, 43)
+
+[node name="Barrier" type="StaticBody2D" unique_id=245202015]
+collision_layer = 8
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=904408787]
+position = Vector2(573, -14)
+scale = Vector2(18.609375, 0.625)
+texture = SubResource("GradientTexture2D_qfl2k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1686836901]
+position = Vector2(572, -13.5)
+shape = SubResource("RectangleShape2D_8ilpk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=90751874]
+collision_layer = 8
+collision_mask = 21
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1145104607]
+position = Vector2(572, -13.5)
+shape = SubResource("RectangleShape2D_8ilpk")
+
+[node name="ContactDamageComponent" type="Area2D" parent="." unique_id=1638062119]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_qfl2k")
+damage = 10
+
+[node name="shape" type="CollisionShape2D" parent="ContactDamageComponent" unique_id=307725779]
+position = Vector2(574, -13.5)
+scale = Vector2(1.4393579, 1.4393579)
+shape = SubResource("RectangleShape2D_8ilpk")
+
+[connection signal="area_entered" from="ContactDamageComponent" to="ContactDamageComponent" method="_on_area_entered"]

@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dcwemtdpn76dh"]
+
+[ext_resource type="Script" uid="uid://brkt4nxvo8q4t" path="res://script/world.gd" id="1_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://b16cunj4j8uf8" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://uuigg0v226i3" path="res://scenes/soldier_2.tscn" id="2_4mrxx"]
+[ext_resource type="PackedScene" uid="uid://ct0wq7fxs2hu4" path="res://scenes/GameOver.tscn" id="2_qfnet"]
+[ext_resource type="PackedScene" uid="uid://ds60oyvxqh06f" path="res://scenes/summoning_component.tscn" id="2_rwgxs"]
+[ext_resource type="Script" uid="uid://cxrbhvu0kvws8" path="res://script/sprite_2d.gd" id="5_71j4m"]
+[ext_resource type="FontFile" uid="uid://da2vse06heyc2" path="res://Assets/Fonts/BlackOpsOne-Regular.ttf" id="5_e3hyu"]
+[ext_resource type="Texture2D" uid="uid://bap7jt6rd4men" path="res://Assets/Game/Map.png" id="5_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://dwl5p63nd1sxd" path="res://scenes/soldier.tscn" id="6_7r4gi"]
+[ext_resource type="AudioStream" uid="uid://chgddep5v5kjg" path="res://Assets/music_sounds/War song.mp3" id="7_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://qffi1d3u4g8g" path="res://scenes/barrier.tscn" id="10_w7kh3"]
+
+[node name="World" type="Node2D" unique_id=1875539174]
+script = ExtResource("1_4wyf3")
+enemy_scene = ExtResource("2_4mrxx")
+
+[node name="GameOver" parent="." unique_id=929703999 instance=ExtResource("2_qfnet")]
+
+[node name="CanvaLayer" type="CanvasLayer" parent="." unique_id=1348128227]
+
+[node name="Player" parent="CanvaLayer" unique_id=705623343 instance=ExtResource("1_nnsk1")]
+position = Vector2(485, 414)
+
+[node name="Label" type="Label" parent="CanvaLayer" unique_id=570800637]
+unique_name_in_owner = true
+offset_left = 27.0
+offset_top = 43.0
+offset_right = 80.0
+offset_bottom = 66.0
+scale = Vector2(3.27546, 3.27546)
+theme_override_fonts/font = ExtResource("5_e3hyu")
+text = "BBBBB"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=353066518]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(579, 82)
+scale = Vector2(1.8646163, 1.5086839)
+texture = ExtResource("5_w7kh3")
+region_enabled = true
+region_rect = Rect2(217.21777, 4.46344, 618.08923, 1031.5742)
+script = ExtResource("5_71j4m")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=191480855]
+stream = ExtResource("7_w7kh3")
+volume_db = 2.0
+autoplay = true
+parameters/looping = true
+
+[node name="SummoningComponent" parent="." unique_id=1740315607 instance=ExtResource("2_rwgxs")]
+position = Vector2(-65.76074, -56.13391)
+scale = Vector2(1.1355891, 1.1355891)
+enemy_scene = Array[PackedScene]([ExtResource("2_4mrxx"), ExtResource("6_7r4gi")])
+
+[node name="Barrier" type="Node" parent="." unique_id=1382704357]
+
+[node name="Barrier2" parent="Barrier" unique_id=245202015 instance=ExtResource("10_w7kh3")]
+position = Vector2(3, 685)
+
+[node name="Barrier3" parent="Barrier" unique_id=1113021378 instance=ExtResource("10_w7kh3")]
+position = Vector2(-40, -349)
+rotation = 1.5707964
+
+[node name="Barrier4" parent="Barrier" unique_id=161659409 instance=ExtResource("10_w7kh3")]
+position = Vector2(1167, -352)
+rotation = 1.5707964
+
+[node name="Barrier5" parent="Barrier" unique_id=1416123441 instance=ExtResource("10_w7kh3")]
+position = Vector2(6, -321)
+collision_mask = 9

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bds02k6lssosy"]
+
+[ext_resource type="PackedScene" uid="uid://bwo0flihxr6t8" path="res://scenes/shoot_component.tscn" id="1_xasec"]
+[ext_resource type="PackedScene" uid="uid://cqlyab7kowl6c" path="res://scenes/bullet.tscn" id="2_uxn4k"]
+[ext_resource type="Texture2D" uid="uid://bh6qf6smvkkm3" path="res://Assets/PNG/Weapon_Color_D/Gun_04.png" id="3_bmw2d"]
+[ext_resource type="Texture2D" uid="uid://ccg6lqcsxy182" path="res://Assets/PNG/Effects/Flash_A_01.png" id="4_xrduv"]
+[ext_resource type="Texture2D" uid="uid://cdhffmamxpo17" path="res://Assets/PNG/Effects/Flash_A_02.png" id="5_5csnh"]
+[ext_resource type="Texture2D" uid="uid://b8sy56coac1o" path="res://Assets/PNG/Effects/Flash_A_03.png" id="6_naoe1"]
+[ext_resource type="AudioStream" uid="uid://k2o0t2wvo4fe" path="res://Assets/music_sounds/TankBulletSound.mp3" id="7_5csnh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrduv"]
+atlas = ExtResource("3_bmw2d")
+region = Rect2(0, 0, 94, 191)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8aap5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrduv")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 15.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5csnh"]
+atlas = ExtResource("4_xrduv")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_naoe1"]
+atlas = ExtResource("5_5csnh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_234bu"]
+atlas = ExtResource("6_naoe1")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b2wdv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5csnh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_naoe1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_234bu")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 15.0
+}]
+
+[node name="Weapon" type="Node2D" unique_id=1608103041]
+
+[node name="ShootComponent" parent="." unique_id=215544821 node_paths=PackedStringArray("shooter", "body_anim", "muzzle", "sound") instance=ExtResource("1_xasec")]
+bullet_scene = ExtResource("2_uxn4k")
+shooter = NodePath("../body/Marker2D")
+body_anim = NodePath("../body")
+muzzle = NodePath("../body/muzzle")
+sound = NodePath("../AudioStreamPlayer2D")
+
+[node name="Bullets" type="Node" parent="." unique_id=391769184]
+
+[node name="body" type="AnimatedSprite2D" parent="." unique_id=1623525748]
+position = Vector2(-4.9999695, -4.999999)
+scale = Vector2(7.007359, 7.007359)
+sprite_frames = SubResource("SpriteFrames_8aap5")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Marker2D" type="Marker2D" parent="body" unique_id=302454285]
+position = Vector2(-1.7124896, -89.33465)
+scale = Vector2(0.14270711, 0.14270711)
+
+[node name="muzzle" type="AnimatedSprite2D" parent="body" unique_id=1304362593]
+visible = false
+position = Vector2(-0.42812568, -97.04083)
+sprite_frames = SubResource("SpriteFrames_b2wdv")
+animation = &"shoot"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=139659571]
+stream = ExtResource("7_5csnh")
+volume_db = -9.0
